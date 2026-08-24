@@ -13,7 +13,7 @@ fi
 tmux new-session -d -s "$SESSION" -n "local-ai"
 
 tmux send-keys -t "$SESSION:local-ai.0" \
-  'OLLAMA_HOST=0.0.0.0:11434 ollama serve' C-m
+  'OLLAMA_HOST=0.0.0.0:11434 OLLAMA_CONTEXT_LENGTH=65536 ollama serve' C-m
 
 # Create bottom pane.
 tmux split-window -v -t "$SESSION:local-ai"
