@@ -13,7 +13,7 @@ From this directory:
 
 This creates the `ai` tmux session and starts:
 
--   Ollama on `0.0.0.0:11434`, with a default context window of 65536
+-   Ollama on `0.0.0.0:11434`, with a default context window of 131072
 -   Open WebUI in Docker
 -   Open WebUI logs in a second tmux pane
 
@@ -134,7 +134,7 @@ ollama launch claude --model qwen4:35b-a3b
 export ANTHROPIC_BASE_URL=http://beast.local:11434
 export ANTHROPIC_AUTH_TOKEN=ollama
 export ANTHROPIC_DEFAULT_HAIKU_MODEL=qwen4:35b-a3b
-export CLAUDE_CODE_MAX_CONTEXT_TOKENS=65536
+export CLAUDE_CODE_MAX_CONTEXT_TOKENS=131072
 export CLAUDE_CODE_MAX_OUTPUT_TOKENS=8000
 claude --model qwen4:35b-a3b
 ```
@@ -165,7 +165,7 @@ in that project:
     "ANTHROPIC_BASE_URL": "http://beast.local:11434",
     "ANTHROPIC_AUTH_TOKEN": "ollama",
     "ANTHROPIC_DEFAULT_HAIKU_MODEL": "qwen4:35b-a3b",
-    "CLAUDE_CODE_MAX_CONTEXT_TOKENS": "65536",
+    "CLAUDE_CODE_MAX_CONTEXT_TOKENS": "131072",
     "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "8000"
   }
 }
@@ -223,7 +223,7 @@ This server does not run Ollama through systemd. `start-ai.sh` starts
 it with:
 
 ``` bash
-OLLAMA_HOST=0.0.0.0:11434 OLLAMA_CONTEXT_LENGTH=65536 ollama serve
+OLLAMA_HOST=0.0.0.0:11434 OLLAMA_CONTEXT_LENGTH=131072 ollama serve
 ```
 
 With Ollama running, download a model:
